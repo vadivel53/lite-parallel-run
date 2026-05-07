@@ -5,8 +5,8 @@
 set -euo pipefail
 
 # -------- YugabyteDB YCQL connection (REQUIRED) --------
-# YugabyteDB exposes YCQL on port 9042 by default (the same as Cassandra).
-export YB_CONTACT_POINTS="127.0.0.1:9042"
+# For local 3-node Docker setup, use all exposed YCQL ports.
+export YB_CONTACT_POINTS="127.0.0.1:9043,127.0.0.1:9044,127.0.0.1:9045"
 # YCQL default DC is 'datacenter1' unless you have a multi-region YB cluster.
 export YB_DATACENTER="datacenter1"
 export YB_KEYSPACE="load_test"
@@ -15,8 +15,8 @@ export YB_KEYSPACE="load_test"
 # export YB_USERNAME="yugabyte"
 # export YB_PASSWORD="yugabyte"
 
-# Replication
-export YB_REPLICATION="{'class':'SimpleStrategy','replication_factor':1}"
+# Replication for local 3-node Docker.
+export YB_REPLICATION="{'class':'SimpleStrategy','replication_factor':3}"
 
 export YB_REQUEST_TIMEOUT_MS="5000"
 export RUNNER_PORT="8082"

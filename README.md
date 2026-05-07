@@ -80,6 +80,73 @@ This produces three executable fat JARs:
 All connection details are passed via environment variables in the start scripts —
 no host/port is baked into the code.
 
+### Local Docker quickstart (recommended)
+
+This repository now includes scripts to run a full local environment:
+
+- 3-node Cassandra cluster
+- 3-node Yugabyte YCQL cluster
+- Cassandra runner + Yugabyte runner + orchestrator
+- CSV dump export from both databases
+
+Build once first:
+
+```bash
+mvn clean package
+```
+
+Start local clusters:
+
+```bash
+# Linux/macOS
+./scripts/start-local-clusters.sh
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-local-clusters.ps1
+```
+
+Start runners:
+
+```bash
+# Linux/macOS
+./scripts/start-cassandra-runner.sh
+./scripts/start-yugabyte-runner.sh
+
+# Windows PowerShell (run in separate terminals)
+powershell -ExecutionPolicy Bypass -File .\scripts\start-cassandra-runner.ps1
+powershell -ExecutionPolicy Bypass -File .\scripts\start-yugabyte-runner.ps1
+```
+
+Run orchestrator for 5 minutes (DUAL_WRITE):
+
+```bash
+# Linux/macOS
+./scripts/start-orchestrator.sh run --phase DUAL_WRITE
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-orchestrator.ps1 run --phase DUAL_WRITE
+```
+
+Export data from both databases into `./dump`:
+
+```bash
+# Linux/macOS
+./scripts/export-dumps.sh
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -File .\scripts\export-dumps.ps1
+```
+
+Stop local clusters:
+
+```bash
+# Linux/macOS
+./scripts/stop-local-clusters.sh
+
+# Windows PowerShell
+powershell -ExecutionPolicy Bypass -File .\scripts\stop-local-clusters.ps1
+```
+
 ### 1. Start the Cassandra runner
 
 ```bash
@@ -179,7 +246,7 @@ db-parallel-tester/
 ├── cassandra-runner/             # uses com.datastax.oss:java-driver-core 4.17.0
 ├── yugabyte-runner/              # uses com.yugabyte:java-driver-core 4.19.0-yb-1
 ├── orchestrator/                 # workload, phases, dual-write/read, reporting
-└── scripts/                      # start-cassandra-runner.sh, start-yugabyte-runner.sh, start-orchestrator.sh
+└── scripts/                      # start/stop clusters, start runners, start orchestrator, export dumps (.sh + .ps1)
 ```
 ## build and run
 mvn -DskipTests clean package

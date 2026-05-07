@@ -13,10 +13,9 @@ export CASS_KEYSPACE="load_test"
 # export CASS_USERNAME="cassandra"
 # export CASS_PASSWORD="cassandra"
 
-# Replication strategy used at schema creation
-export CASS_REPLICATION="{'class':'SimpleStrategy','replication_factor':1}"
-# For a real multi-node test, use NetworkTopologyStrategy, e.g.:
-# export CASS_REPLICATION="{'class':'NetworkTopologyStrategy','datacenter1':3}"
+# Replication strategy used at schema creation.
+# For local 3-node Docker, RF=3 keeps data distributed.
+export CASS_REPLICATION="{'class':'SimpleStrategy','replication_factor':3}"
 
 # Driver request timeout in ms
 export CASS_REQUEST_TIMEOUT_MS="5000"
