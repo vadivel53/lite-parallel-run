@@ -1,0 +1,17 @@
+com\example\dbtester\common\config\RunnerHttpServer.class
+com\example\dbtester\common\metrics\OperationMetrics$Snapshot.class
+com\example\dbtester\common\metrics\OperationType.class
+com\example\dbtester\common\config\RunnerEndpoints.class
+com\example\dbtester\common\metrics\OperationMetrics.class
+com\example\dbtester\common\dto\OperationResult.class
+com\example\dbtester\common\dto\ScanRequest.class
+com\example\dbtester\common\config\RunnerHttpServer$Builder.class
+com\example\dbtester\common\dto\ScanRequest$Response.class
+com\example\dbtester\common\dto\OperationResult$Status.class
+com\example\dbtester\common\dto\UserEvent.class
+com\example\dbtester\common\metrics\MetricsRegistry$RegistrySnapshot.class
+com\example\dbtester\common\metrics\MetricsRegistry.class
+com\example\dbtester\common\dto\ReadRequest.class
+com\example\dbtester\common\config\JsonMapper.class
+com\example\dbtester\common\config\RunnerHttpServer$1.class
+com\example\dbtester\common\dto\DeleteRequest.class

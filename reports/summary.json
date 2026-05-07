@@ -1,0 +1,21 @@
+{
+  "generatedAt" : "2026-05-07T10:57:35.622072200Z",
+  "finalPhase" : "DUAL_WRITE",
+  "totalOpsIssued" : 180016,
+  "dualWriteSummary" : {
+    "bothSuccess" : 98640,
+    "cassOnlySuccess" : 0,
+    "ybOnlySuccess" : 0,
+    "bothFailed" : 0,
+    "ybSkippedDueToCassandraFail" : 0
+  },
+  "dualReadSummary" : {
+    "match" : 0,
+    "mismatch" : 0,
+    "missingYb" : 0,
+    "missingCass" : 0,
+    "bothEmpty" : 0,
+    "oneSideError" : 0,
+    "samples" : [ ]
+  }
+}
