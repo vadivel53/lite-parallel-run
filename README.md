@@ -181,7 +181,12 @@ db-parallel-tester/
 ├── orchestrator/                 # workload, phases, dual-write/read, reporting
 └── scripts/                      # start-cassandra-runner.sh, start-yugabyte-runner.sh, start-orchestrator.sh
 ```
-
+## build and run
+mvn -DskipTests clean package
+# edit scripts/start-*.sh with your cluster contact points
+./scripts/start-cassandra-runner.sh    # terminal 1
+./scripts/start-yugabyte-runner.sh     # terminal 2
+./scripts/start-orchestrator.sh run --all-phases --duration 300   # terminal 3
 ## Notes & caveats
 
 - **Cassandra is the source of truth** in dual-write phases. If Cassandra fails, the request fails
